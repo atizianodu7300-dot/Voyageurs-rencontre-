@@ -127,3 +127,6 @@ a{color:var(--red)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @keyframes pop{50%{transform:scale(1.15)}}
 .pop{animation:pop .35s}
+/* iPhone : la case date ne doit pas dépasser */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;max-width:100%;min-height:50px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
