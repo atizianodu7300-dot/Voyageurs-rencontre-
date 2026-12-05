@@ -1,0 +1,10 @@
+body{margin:0;background:#FFF8F9;color:#1E1218;font:16px/1.65 Figtree,system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px}
+a{color:#A3123A}
+h1{font-size:30px;line-height:1.15;margin:16px 0 6px}
+h2{font-size:19px;margin:30px 0 8px}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:#7A0D2B}
+.top span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#A3123A;color:#fff;font-size:17px}
+.maj{color:#6B5560;margin:0}
+.todo{background:#FEF3C7;color:#78350F;padding:2px 6px;border-radius:6px;font-weight:600}
+ul{padding-left:20px}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#A3123A">
+<meta name="description" content="Voyageurs Rencontres : le site de rencontre sérieux pour les gens du voyage.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Voyageurs">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Voyageurs Rencontres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot" class="boot"><div class="logo-mark">♥</div></div>
+
+<!-- ============ ACCUEIL / CONNEXION ============ -->
+<section id="v-auth" class="hide">
+  <header class="hero">
+    <div class="brand"><span class="logo-mark sm">♥</span>Voyageurs Rencontres</div>
+    <h1>Trouve l'amour entre gens du voyage</h1>
+    <p>Un site sérieux, entre nous, pour se rencontrer d'une aire à l'autre. Inscription gratuite, réservée aux majeurs.</p>
+  </header>
+  <div class="card auth-card">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" id="t-signup" aria-selected="true">Inscription gratuite</button>
+      <button type="button" role="tab" id="t-login" aria-selected="false">Se connecter</button>
+    </div>
+
+    <form id="f-signup" novalidate>
+      <label for="su-email">E-mail</label>
+      <input id="su-email" type="email" autocomplete="email" inputmode="email">
+      <label for="su-pass">Mot de passe (8 caractères minimum)</label>
+      <input id="su-pass" type="password" autocomplete="new-password" minlength="8">
+      <label for="su-birth">Date de naissance</label>
+      <input id="su-birth" type="date">
+      <label class="check"><input id="su-ok" type="checkbox"> <span>J'ai 18 ans ou plus et j'accepte les <a href="cgu.html" target="_blank" rel="noopener">conditions d'utilisation</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a></span></label>
+      <button class="btn" type="submit">Créer mon compte</button>
+    </form>
+
+    <form id="f-login" class="hide" novalidate>
+      <label for="li-email">E-mail</label>
+      <input id="li-email" type="email" autocomplete="email" inputmode="email">
+      <label for="li-pass">Mot de passe</label>
+      <input id="li-pass" type="password" autocomplete="current-password">
+      <button class="btn" type="submit">Se connecter</button>
+      <button class="link" type="button" id="b-forgot">Mot de passe oublié ?</button>
+    </form>
+
+    <form id="f-forgot" class="hide" novalidate>
+      <h2>Mot de passe oublié</h2>
+      <p class="muted">Indique ton e-mail : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+      <label for="fg-email">E-mail</label>
+      <input id="fg-email" type="email" autocomplete="email" inputmode="email">
+      <button class="btn" type="submit">Recevoir le lien</button>
+      <button class="link" type="button" id="b-back">Retour à la connexion</button>
+    </form>
+
+    <form id="f-newpass" class="hide" novalidate>
+      <h2>Nouveau mot de passe</h2>
+      <label for="np-pass">Nouveau mot de passe (8 caractères minimum)</label>
+      <input id="np-pass" type="password" autocomplete="new-password" minlength="8">
+      <button class="btn" type="submit">Enregistrer</button>
+    </form>
+
+    <div id="auth-msg" class="msg" role="status"></div>
+  </div>
+  <ul class="promises">
+    <li><b>Une communauté qui veille</b><span>Signalement en un geste, comptes suspects suspendus</span></li>
+    <li><b>Ta vie privée respectée</b><span>Les profils ne sont visibles que par les membres connectés</span></li>
+    <li><b>Partout en France</b><span>Cherche par région, là où tu es en ce moment</span></li>
+  </ul>
+  <footer class="foot"><a href="cgu.html">Conditions</a> · <a href="confidentialite.html">Confidentialité</a></footer>
+</section>
+
+<!-- ============ CRÉATION DU PROFIL ============ -->
+<section id="v-setup" class="hide">
+  <main class="wrap">
+    <h1>Crée ton profil</h1>
+    <p class="muted">Quelques infos pour que les autres membres puissent te découvrir. Tu pourras tout modifier ensuite.</p>
+    <form id="f-setup" class="card" novalidate></form>
+  </main>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<div id="v-app" class="hide">
+  <header class="bar">
+    <div class="brand"><span class="logo-mark sm">♥</span>Voyageurs</div>
+    <button class="icon-btn hide" type="button" id="b-admin" aria-label="Administration">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+      <span class="dot hide" id="admin-dot"></span>
+    </button>
+  </header>
+
+  <main class="wrap">
+    <!-- Découvrir -->
+    <section id="p-discover" class="page">
+      <h1>Découvrir</h1>
+      <details class="filters" id="filters">
+        <summary>Filtres : <span id="f-sum"></span></summary>
+        <div class="row3">
+          <div><label for="fl-gender">Je cherche</label>
+            <select id="fl-gender"><option value="femme">Femmes</option><option value="homme">Hommes</option><option value="les_deux">Les deux</option></select></div>
+          <div><label for="fl-min">Âge min</label><input id="fl-min" type="number" inputmode="numeric" min="18" max="99"></div>
+          <div><label for="fl-max">Âge max</label><input id="fl-max" type="number" inputmode="numeric" min="18" max="99"></div>
+        </div>
+        <label for="fl-region">Région</label><select id="fl-region"></select>
+        <button class="btn" type="button" id="fl-apply">Appliquer</button>
+      </details>
+      <div class="grid" id="d-grid"></div>
+      <button class="btn ghost hide" type="button" id="d-more">Voir plus de profils</button>
+    </section>
+
+    <!-- Fiche d'un membre -->
+    <section id="p-person" class="page hide">
+      <button class="back" type="button" id="pp-back">‹ Retour</button>
+      <div class="gallery" id="pp-gallery"></div>
+      <div class="pp-head">
+        <div><h1 id="pp-name"></h1><p class="muted" id="pp-where"></p></div>
+        <span class="badge hide" id="pp-match">Match ♥</span>
+      </div>
+      <p class="bio" id="pp-bio"></p>
+      <div class="actions2">
+        <button class="btn" type="button" id="pp-like">♥ Coup de cœur</button>
+        <button class="btn ghost" type="button" id="pp-write">Écrire</button>
+      </div>
+      <div class="safety">
+        <button class="link" type="button" id="pp-block">Bloquer ce membre</button>
+        <button class="link danger" type="button" id="pp-report">Signaler ce profil</button>
+      </div>
+    </section>
+
+    <!-- Coups de cœur -->
+    <section id="p-likes" class="page hide">
+      <h1>Coups de cœur</h1>
+      <div class="chips" id="lk-tabs" role="group" aria-label="Choisir la liste">
+        <button type="button" data-f="in" aria-pressed="true">Ils t'aiment</button>
+        <button type="button" data-f="out" aria-pressed="false">Tes coups de cœur</button>
+      </div>
+      <div class="grid" id="lk-grid"></div>
+    </section>
+
+    <!-- Messages -->
+    <section id="p-messages" class="page hide">
+      <h1>Messages</h1>
+      <ul class="list" id="cv-list"></ul>
+    </section>
+
+    <!-- Conversation -->
+    <section id="p-chat" class="page hide">
+      <div class="chat-head">
+        <button class="back" type="button" data-go="messages">‹</button>
+        <button class="chat-who" type="button" id="ch-who"><img id="ch-photo" alt=""><b id="ch-name"></b></button>
+      </div>
+      <p class="tip">Pour ta sécurité : ne transfère jamais d'argent et ne donne pas tes coordonnées trop vite. Au moindre doute, signale le profil.</p>
+      <div class="chat" id="ch-list" aria-live="polite"></div>
+      <form id="f-chat" class="composer" novalidate>
+        <label for="ch-input" class="sr">Ton message</label>
+        <textarea id="ch-input" rows="1" maxlength="2000" placeholder="Écris ton message…"></textarea>
+        <button class="btn send" type="submit" aria-label="Envoyer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12l16-8-6 16-2-7z"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Mon profil -->
+    <section id="p-me" class="page hide">
+      <h1>Mon profil</h1>
+      <div class="card">
+        <b>Mes photos</b>
+        <p class="muted small">Jusqu'à 4 photos. La première est ta photo principale. Uniquement des photos de toi, sans nudité.</p>
+        <div class="photos" id="me-photos"></div>
+        <input id="me-file" type="file" accept="image/*" class="sr">
+        <div id="me-pmsg" class="msg" role="status"></div>
+      </div>
+      <form id="f-me" class="card" novalidate></form>
+      <div class="card">
+        <label class="check"><input id="me-visible" type="checkbox"> Mon profil est visible par les autres membres</label>
+        <p class="muted small" id="me-plan"></p>
+      </div>
+      <div class="card">
+        <p class="muted small" style="margin:0">Connecté avec <b id="me-email"></b></p>
+        <button class="btn ghost" type="button" id="b-logout">Se déconnecter</button>
+        <button class="link danger" type="button" id="b-delete">Supprimer mon compte</button>
+      </div>
+      <footer class="foot"><a href="cgu.html" target="_blank">Conditions</a> · <a href="confidentialite.html" target="_blank">Confidentialité</a></footer>
+    </section>
+
+    <!-- Administration -->
+    <section id="p-admin" class="page hide">
+      <h1>Signalements</h1>
+      <div class="chips" id="ad-tabs" role="group" aria-label="Filtrer">
+        <button type="button" data-f="ouvert" aria-pressed="true">À traiter</button>
+        <button type="button" data-f="traite" aria-pressed="false">Traités</button>
+      </div>
+      <ul class="list" id="ad-list"></ul>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button type="button" data-go="discover" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Découvrir</button>
+    <button type="button" data-go="likes">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>Cœurs<span class="dot hide" id="likes-dot"></span></button>
+    <button type="button" data-go="messages">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<span class="count hide" id="msg-count"></span></button>
+    <button type="button" data-go="me">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</button>
+  </nav>
+</div>
+
+<div id="dlg" class="dlg hide" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+  <div class="dlg-box">
+    <h2 id="dlg-t"></h2>
+    <p id="dlg-p" class="muted"></p>
+    <div id="dlg-extra"></div>
+    <button class="btn" type="button" id="dlg-ok">Confirmer</button>
+    <button class="btn ghost" type="button" id="dlg-no">Annuler</button>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
