@@ -25,6 +25,8 @@ function fr(err) {
   if (/already registered|already exists/i.test(m)) return "Un compte existe déjà avec cet e-mail. Connecte-toi.";
   if (/password.*(at least|characters)/i.test(m)) return "Le mot de passe doit faire au moins 8 caractères.";
   if (/rate limit|too many/i.test(m)) return "Trop d'essais. Patiente quelques minutes puis réessaie.";
+  if (/request this after|seconds/i.test(m)) return "Patiente quelques secondes avant de réessayer.";
+  if (/error sending/i.test(m)) return "L'e-mail n'a pas pu être envoyé. Réessaie dans quelques minutes.";
   if (/majeures|18 ans/i.test(m)) return "Le site est réservé aux personnes majeures (18 ans et plus).";
   if (/row-level security|violates/i.test(m)) return "Action impossible pour ce profil.";
   if (/failed to fetch|network/i.test(m)) return "Pas de connexion internet. Vérifie ton réseau.";
